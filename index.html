@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD Laravel | Blog Pikri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#identitas" data-page-link="identitas">
+      <span class="brand__mark">LP</span>
+      <span>
+        <strong>LKPD Laravel</strong>
+        <small>Blog Pikri</small>
+      </span>
+    </a>
+    <nav class="topbar__nav" aria-label="Navigasi cepat">
+      <a href="#laravel-part-1" data-page-link="laravel-part-1">Mulai Belajar</a>
+      <a href="#controller-facade-db" data-page-link="controller-facade-db">Controller DB</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Daftar halaman LKPD">
+      <div class="sidebar__intro">
+        <p class="eyebrow">Daftar LKPD</p>
+        <h1>Materi Laravel</h1>
+        <p>Dokumentasi pembelajaran untuk siswa yang mau mengulang materi dari awal sampai Eloquent ORM.</p>
+      </div>
+
+      <nav class="lesson-nav">
+        <a href="#identitas" data-page-link="identitas">
+          <span>01</span>
+          Identitas
+        </a>
+        <a href="#laravel-part-1" data-page-link="laravel-part-1">
+          <span>02</span>
+          Laravel Part 1
+        </a>
+        <a href="#laravel-part-2" data-page-link="laravel-part-2">
+          <span>03</span>
+          Laravel Part 2
+        </a>
+        <a href="#controller-facade-db" data-page-link="controller-facade-db">
+          <span>04</span>
+          Controller with Facade DB
+        </a>
+        <a href="#create-data-facade-db" data-page-link="create-data-facade-db">
+          <span>05</span>
+          Create Data with Facade DB
+        </a>
+        <a href="#edit-delete-data" data-page-link="edit-delete-data">
+          <span>06</span>
+          Edit dan Delete Data
+        </a>
+        <a href="#eloquent-orm" data-page-link="eloquent-orm">
+          <span>07</span>
+          Eloquent dan ORM
+        </a>
+      </nav>
+    </aside>
+
+    <main class="content-panel" id="mainContent">
+      <section class="lesson-page" id="identitas" data-page-title="Identitas">
+        <div class="page-kicker">Halaman 01</div>
+        <div class="page-head" data-reveal>
+          <div>
+            <h2>Identitas Penulis</h2>
+            <p>
+              Bagian pembuka untuk mengenalkan pembuat web LKPD dan tujuan dibuatnya dokumentasi ini.
+              Web ini disusun sebagai bahan belajar Laravel untuk siswa lain atau adik kelas.
+            </p>
+          </div>
+          <figure class="profile-photo">
+            <img src="assets/img/insyaaAllah ganteng.jpeg" alt="Foto Muhamad Fiqri Ramadhan Kurniawan">
+            <figcaption>Dokumentasi penulis web LKPD.</figcaption>
+          </figure>
+        </div>
+
+        <div class="identity-grid" data-reveal>
+          <article class="info-tile">
+            <span>Nama</span>
+            <strong>Muhamad Fiqri Ramadhan Kurniawan</strong>
+          </article>
+          <article class="info-tile">
+            <span>Nama Panggilan</span>
+            <strong>Pikri</strong>
+          </article>
+          <article class="info-tile">
+            <span>Kelas</span>
+            <strong>XI RPL 2</strong>
+          </article>
+          <article class="info-tile">
+            <span>NIS</span>
+            <strong>2425120654</strong>
+          </article>
+          <article class="info-tile">
+            <span>Jenis Tugas</span>
+            <strong>Web LKPD Pembelajaran Laravel</strong>
+          </article>
+          <article class="info-tile">
+            <span>Target Pembaca</span>
+            <strong>Siswa yang baru belajar Laravel</strong>
+          </article>
+        </div>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Tujuan Web</h3>
+          <p>
+            Web ini dibuat untuk merapikan seluruh LKPD menjadi satu tempat belajar. Isinya dibuat
+            bertahap, mulai dari instalasi Laravel, route, view, controller, CRUD dengan Facade DB,
+            sampai konsep Eloquent ORM dan integrasi API.
+          </p>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="eloquent-orm">&larr; Halaman 7</button>
+          <button type="button" data-go="laravel-part-1">Laravel Part 1 &rarr;</button>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="laravel-part-1" data-page-title="Laravel Part 1">
+        <div class="page-kicker">Halaman 02</div>
+        <div class="page-head compact" data-reveal>
+          <div>
+            <h2>Laravel Part 1: Instalasi, Struktur Folder, Route, dan View</h2>
+            <p>
+              Materi awal Laravel berisi persiapan tools, command dasar, menjalankan project, lalu
+              mengenal struktur folder Laravel sebelum membuat 3 route berbeda dan 3 view berbeda.
+            </p>
+          </div>
+        </div>
+
+        <article class="content-card" data-reveal>
+          <h3>Tools yang Perlu Disiapkan</h3>
+          <p>
+            Sebelum membuat project Laravel, pastikan perangkat sudah memiliki PHP, Composer,
+            web server lokal seperti Laragon atau XAMPP, database MySQL, dan code editor.
+          </p>
+          <div class="checklist">
+            <span>PHP aktif di terminal</span>
+            <span>Composer sudah terpasang</span>
+            <span>Laragon atau XAMPP bisa menjalankan Apache dan MySQL</span>
+            <span>Visual Studio Code siap dipakai</span>
+          </div>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Membuat Project Laravel</h3>
+          <p>
+            Buka terminal pada folder kerja, lalu jalankan command berikut untuk membuat project
+            Laravel baru.
+          </p>
+          <pre><code>composer create-project laravel/laravel laravel-part-1</code></pre>
+          <p>Masuk ke folder project yang baru dibuat.</p>
+          <pre><code>cd laravel-part-1</code></pre>
+          <p>Jika file <code>.env</code> belum ada, salin dari contoh bawaan Laravel.</p>
+          <pre><code>copy .env.example .env</code></pre>
+          <p>Buat application key agar project bisa berjalan normal.</p>
+          <pre><code>php artisan key:generate</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Menjalankan Server Laravel</h3>
+          <p>
+            Setelah project siap, jalankan server lokal Laravel dengan command berikut.
+          </p>
+          <pre><code>php artisan serve</code></pre>
+          <p>
+            Jika berhasil, terminal akan menampilkan alamat seperti <code>http://127.0.0.1:8000</code>.
+            Buka alamat tersebut di browser untuk melihat halaman awal Laravel.
+          </p>
+        </article>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Mengenal Struktur Folder Laravel</h3>
+          <p>
+            Setelah project berhasil dibuat, langkah penting berikutnya adalah mengenal susunan folder
+            Laravel. Dengan memahami struktur ini, kita jadi lebih mudah tahu file mana yang dipakai
+            untuk logic, route, tampilan, konfigurasi, database, dan pengaturan project.
+          </p>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Folder <code>app</code></h3>
+          <p>
+            Folder <code>app</code> berisi inti logic aplikasi. Di sinilah biasanya controller,
+            model, middleware, dan class lain yang mengatur alur program Laravel disimpan.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 1/Struktur Folder/app.png" alt="Struktur folder app pada Laravel">
+            <figcaption>Folder <code>app</code> dipakai untuk menyimpan logic utama aplikasi.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Folder <code>routes</code></h3>
+          <p>
+            Folder <code>routes</code> berisi daftar URL yang dipakai aplikasi. File yang paling sering
+            dipakai saat awal belajar adalah <code>web.php</code> karena di sanalah route halaman web ditulis.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 1/Struktur Folder/routes.png" alt="Struktur folder routes pada Laravel">
+            <figcaption>Folder <code>routes</code> menyimpan pengaturan URL dan tujuan halamannya.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Folder <code>resources</code></h3>
+          <p>
+            Folder <code>resources</code> dipakai untuk menyimpan file tampilan, terutama Blade.
+            Saat membuat halaman <code>home</code>, <code>profil</code>, dan <code>kontak</code>,
+            file-nya akan diletakkan di <code>resources/views</code>.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 1/Struktur Folder/resources.png" alt="Struktur folder resources pada Laravel">
+            <figcaption>Folder <code>resources</code> menyimpan view, assets, dan file tampilan lainnya.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Folder <code>config</code></h3>
+          <p>
+            Folder <code>config</code> berisi file pengaturan project Laravel, misalnya konfigurasi
+            aplikasi, database, cache, mail, dan lain-lain. Bagian ini biasanya dipakai saat project
+            mulai butuh pengaturan lebih detail.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 1/Struktur Folder/config.png" alt="Struktur folder config pada Laravel">
+            <figcaption>Folder <code>config</code> dipakai untuk menyimpan pengaturan aplikasi Laravel.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Folder <code>database</code></h3>
+          <p>
+            Folder <code>database</code> berisi migration, seeder, dan file pendukung database.
+            Saat project mulai memakai tabel, bagian ini penting untuk mengatur struktur database
+            secara rapi dan terkontrol.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 1/Struktur Folder/database.png" alt="Struktur folder database pada Laravel">
+            <figcaption>Folder <code>database</code> membantu mengatur tabel dan data awal project.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>File <code>.env</code> dan <code>composer.json</code></h3>
+          <p>
+            File <code>.env</code> dipakai untuk konfigurasi penting seperti koneksi database,
+            nama aplikasi, dan environment project. Sementara <code>composer.json</code> berisi
+            daftar package atau library PHP yang dipakai Laravel.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 1/Struktur Folder/env dan composer.png" alt="File env dan composer pada Laravel">
+            <figcaption>File <code>.env</code> dan <code>composer.json</code> menjadi bagian penting konfigurasi project.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Ringkasan Struktur yang Paling Sering Dipakai</h3>
+          <div class="file-list">
+            <span>app/ untuk controller, model, dan logic aplikasi</span>
+            <span>routes/web.php untuk menulis route halaman web</span>
+            <span>resources/views untuk file Blade atau tampilan</span>
+            <span>config/ untuk pengaturan project</span>
+            <span>database/ untuk migration dan seeder</span>
+            <span>.env untuk koneksi dan environment project</span>
+          </div>
+        </article>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Tugas: Membuat 3 Route Berbeda</h3>
+          <p>
+            Route ditulis di file <code>routes/web.php</code>. Pada latihan ini, buat tiga alamat
+            berbeda: halaman utama, halaman profil, dan halaman kontak.
+          </p>
+          <pre><code>&lt;?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('home');
+});
+
+Route::get('/profil', function () {
+    return view('profil');
+});
+
+Route::get('/kontak', function () {
+    return view('kontak');
+});</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Tugas: Membuat 3 View Berbeda</h3>
+          <p>
+            View disimpan pada folder <code>resources/views</code>. Buat tiga file Blade sesuai
+            nama view yang dipanggil pada route.
+          </p>
+          <div class="file-list">
+            <span>resources/views/home.blade.php</span>
+            <span>resources/views/profil.blade.php</span>
+            <span>resources/views/kontak.blade.php</span>
+          </div>
+
+          <p>Contoh isi <code>home.blade.php</code>:</p>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Home&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Halaman Home&lt;/h1&gt;
+    &lt;p&gt;Selamat datang di project Laravel Part 1.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <p>Contoh isi <code>profil.blade.php</code>:</p>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Profil&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Halaman Profil&lt;/h1&gt;
+    &lt;p&gt;Ini adalah halaman profil siswa.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <p>Contoh isi <code>kontak.blade.php</code>:</p>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Kontak&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Halaman Kontak&lt;/h1&gt;
+    &lt;p&gt;Hubungi kami melalui halaman ini.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Cara Mengecek Hasil</h3>
+          <p>
+            Buka setiap alamat di browser. Jika route dan view benar, masing-masing URL akan
+            menampilkan halaman yang berbeda.
+          </p>
+          <div class="url-grid">
+            <code>http://127.0.0.1:8000/</code>
+            <code>http://127.0.0.1:8000/profil</code>
+            <code>http://127.0.0.1:8000/kontak</code>
+          </div>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="identitas">&larr; Identitas</button>
+          <button type="button" data-go="laravel-part-2">Laravel Part 2 &rarr;</button>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="laravel-part-2" data-page-title="Laravel Part 2">
+        <div class="page-kicker">Halaman 03</div>
+        <div class="page-head compact" data-reveal>
+          <div>
+            <h2>Laravel Part 2</h2>
+            <p>
+              Materi lanjutan ini membahas cara mengecek path PHP, memahami migration Laravel,
+              lalu mengerjakan studi kasus pembuatan dan perubahan tabel database.
+            </p>
+          </div>
+        </div>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Cara Cek Path PHP</h3>
+          <p>
+            Sebelum menjalankan migration atau command Laravel lain, kita perlu memastikan bahwa PHP
+            sudah dikenali oleh terminal. Pada Windows, path PHP bisa dicek dengan command berikut.
+          </p>
+          <pre><code>where php</code></pre>
+          <p>
+            Jika PHP sudah masuk ke PATH, terminal akan menampilkan lokasi file <code>php.exe</code>.
+            Setelah itu cek versinya untuk memastikan PHP benar-benar aktif.
+          </p>
+          <pre><code>php -v</code></pre>
+          <p>
+            Kalau command tidak dikenali, berarti folder PHP belum masuk ke environment variable PATH.
+            Jika memakai Laragon, biasanya file PHP ada di folder seperti
+            <code>C:\laragon\bin\php\php-8.x.x\php.exe</code>.
+          </p>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Video Tutorial Pendukung</h3>
+          <p>
+            Supaya langkah cek PHP dan migration lebih gampang diikuti, gunakan juga tutorial video
+            berikut sebagai pendamping materi.
+          </p>
+          <div class="file-list">
+            <span>Link YouTube: https://youtu.be/XkXjO9TPO0o?si=ngr-C6aBH6bG2vH0</span>
+          </div>
+          <p>
+            Video ini bisa dipakai untuk melihat langkah praktik secara langsung sambil mencocokkan
+            dengan catatan LKPD di web ini.
+          </p>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Apa Itu Migration?</h3>
+          <p>
+            Migration adalah fitur Laravel untuk mengatur struktur database menggunakan kode PHP.
+            Dengan migration, kita bisa membuat tabel, menambah field, mengubah field, atau menghapus
+            tabel tanpa harus selalu membuatnya manual di phpMyAdmin.
+          </p>
+          <p>
+            Migration membantu project lebih rapi karena struktur database bisa disimpan, dibagikan,
+            dan dijalankan ulang lewat command terminal. File migration biasanya berada di folder
+            <code>database/migrations</code>.
+          </p>
+          <pre><code>php artisan make:migration create_t_percobaan_table
+php artisan migrate</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 2/database laravel.png" alt="Folder migration atau database Laravel">
+            <figcaption>Letak file migration Laravel yang biasanya berada pada folder <code>database/migrations</code>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Studi Kasus 1: Membuat Tabel <code>t_percobaan</code></h3>
+          <p>
+            Tugas pertama adalah membuat migration baru untuk tabel <code>t_percobaan</code>.
+            Tabel ini harus memiliki minimal 15 field berbeda. Berikut contoh migration-nya.
+          </p>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('t_percobaan', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('nama', 100);
+            $table-&gt;string('alamat', 200);
+            $table-&gt;string('jenis_kelamin', 10);
+            $table-&gt;string('agama', 50);
+            $table-&gt;string('sekolah_asal', 100);
+            $table-&gt;string('foto', 100)-&gt;nullable();
+            $table-&gt;string('email', 100)-&gt;unique();
+            $table-&gt;string('password', 100);
+            $table-&gt;string('no_telp', 15);
+            $table-&gt;string('status', 20);
+            $table-&gt;string('role', 20);
+            $table-&gt;string('golongan_darah', 100)-&gt;nullable();
+            $table-&gt;string('riwayat_penyakit', 200)-&gt;nullable();
+            $table-&gt;string('nama_ayah', 100);
+            $table-&gt;string('nama_ibu', 100);
+            $table-&gt;timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('t_percobaan');
+    }
+};</code></pre>
+          <p>
+            Setelah file migration selesai, jalankan <code>php artisan migrate</code>. Jika berhasil,
+            tabel <code>t_percobaan</code> akan muncul di database dan bisa dicek melalui phpMyAdmin.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 2/gambaan table.png" alt="Tampilan tabel hasil migration di phpMyAdmin">
+            <figcaption>Contoh hasil tabel setelah migration berhasil dijalankan di database.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Studi Kasus 2: Membuat dan Mengubah Tabel <code>t_kelas</code></h3>
+          <p>
+            Tugas kedua berisi beberapa langkah perubahan tabel. Tujuannya agar kita paham bahwa
+            migration tidak hanya dipakai saat membuat tabel baru, tetapi juga saat memperbarui
+            struktur tabel yang sudah ada.
+          </p>
+          <ol>
+            <li>Buat tabel <code>t_kelas</code> dengan field <code>nama_kelas</code> dan <code>jurusan</code>.</li>
+            <li>Tambahkan field <code>lokasi_ruangan</code> dengan tipe data string panjang 100 karakter.</li>
+            <li>Ubah panjang field <code>jurusan</code> menjadi 50 karakter.</li>
+            <li>Tambahkan field <code>nama_walkel</code> dengan tipe data string panjang 50 karakter.</li>
+            <li>Ubah nama field <code>nama_walkel</code> menjadi <code>nama_wali_kelas</code>.</li>
+          </ol>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>No. 1: Membuat Tabel <code>t_kelas</code></h3>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('t_kelas', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('nama_kelas', 50);
+            $table-&gt;string('jurusan', 100);
+            $table-&gt;timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('t_kelas');
+    }
+};</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>No. 2: Menambahkan Field <code>lokasi_ruangan</code></h3>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;string('lokasi_ruangan', 100)-&gt;after('jurusan');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;dropColumn('lokasi_ruangan');
+        });
+    }
+};</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>No. 3: Mengubah Panjang Field <code>jurusan</code></h3>
+          <p>
+            Untuk mengubah panjang karakter field, kita memakai method <code>change()</code>.
+          </p>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;string('jurusan', 50)-&gt;change();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;string('jurusan', 100)-&gt;change();
+        });
+    }
+};</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>No. 4: Menambahkan Field <code>nama_walkel</code></h3>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;string('nama_walkel', 50)-&gt;after('lokasi_ruangan');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;dropColumn('nama_walkel');
+        });
+    }
+};</code></pre>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>No. 5: Mengubah Nama Field <code>nama_walkel</code> Menjadi <code>nama_wali_kelas</code></h3>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;renameColumn('nama_walkel', 'nama_wali_kelas');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('t_kelas', function (Blueprint $table) {
+            $table-&gt;renameColumn('nama_wali_kelas', 'nama_walkel');
+        });
+    }
+};</code></pre>
+        </article>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Urutan Command yang Biasa Dipakai</h3>
+          <pre><code>php artisan make:migration create_t_kelas_table
+php artisan make:migration add_lokasi_ruangan_to_t_kelas_table --table=t_kelas
+php artisan make:migration change_jurusan_length_on_t_kelas_table --table=t_kelas
+php artisan make:migration add_nama_walkel_to_t_kelas_table --table=t_kelas
+php artisan make:migration rename_nama_walkel_on_t_kelas_table --table=t_kelas
+php artisan migrate</code></pre>
+          <p>
+            Jika ingin mengulang dari awal saat latihan, migration juga bisa dibatalkan dengan
+            <code>php artisan migrate:rollback</code> atau <code>php artisan migrate:fresh</code>.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Laravel Part 2/data dummy.png" alt="Contoh data dummy hasil input database">
+            <figcaption>Data dummy bisa dipakai untuk mengecek apakah struktur tabel sudah siap dipakai.</figcaption>
+          </figure>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="laravel-part-1">&larr; Laravel Part 1</button>
+          <button type="button" data-go="controller-facade-db">Controller DB &rarr;</button>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="controller-facade-db" data-page-title="Controller with Facade DB">
+        <div class="page-kicker">Halaman 04</div>
+        <div class="page-head compact" data-reveal>
+          <div>
+            <h2>Controller with Facade DB</h2>
+            <p>
+              Materi ini menjelaskan cara membuat CRUD data siswa dengan controller dan Facade DB.
+              Controller dipakai untuk mengatur alur program, sedangkan Facade DB dipakai untuk
+              menjalankan query ke database.
+            </p>
+          </div>
+        </div>
+
+        <article class="content-card" data-reveal>
+          <h3>Tujuan Project</h3>
+          <p>
+            Project ini dibuat untuk memahami cara Laravel mengatur alur program. Fitur yang dibuat
+            adalah menampilkan, menambah, mengubah, dan menghapus data siswa.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Controller with Facade DB/01.png" alt="Tampilan halaman awal project Laravel">
+            <figcaption>Tampilan awal project yang menjadi dasar pembuatan fitur CRUD.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Menyiapkan Project dan Database</h3>
+          <p>
+            Langkah awalnya adalah membuat project Laravel, menyalakan Apache dan MySQL lewat
+            Laragon, lalu membuat database untuk menyimpan data siswa. Setelah itu koneksi database
+            diatur pada file <code>.env</code>.
+          </p>
+          <ol>
+            <li>Membuat project Laravel baru.</li>
+            <li>Membuat database, misalnya <code>db_siswa</code>.</li>
+            <li>Mengatur nama database pada file <code>.env</code>.</li>
+            <li>Menyiapkan tabel <code>siswa</code> sesuai kebutuhan data.</li>
+          </ol>
+          <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_siswa
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Controller with Facade DB/02.png" alt="Konfigurasi database project Laravel">
+            <figcaption>Konfigurasi database agar project dapat terhubung dengan MySQL.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Membuat Controller</h3>
+          <p>
+            Controller membantu memisahkan logika program dari tampilan. Dengan cara ini, file view
+            tidak terlalu penuh dengan query dan alur program lebih mudah dibaca.
+          </p>
+          <pre><code>php artisan make:controller SiswaController</code></pre>
+          <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class SiswaController extends Controller
+{
+    public function index()
+    {
+        $siswa = DB::table('siswa')->get();
+        return view('siswa.index', compact('siswa'));
+    }
+}</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Controller with Facade DB/03.png" alt="Screenshot file controller pada project Laravel">
+            <figcaption>Controller mengatur pengambilan data dari database ke tampilan.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Menggunakan Facade DB</h3>
+          <p>
+            Facade DB digunakan untuk mengakses database secara langsung. Untuk latihan dasar, cara
+            ini mudah dipahami karena query ditulis dengan bentuk yang singkat.
+          </p>
+          <pre><code>// mengambil data
+$siswa = DB::table('siswa')->get();
+
+// menambah data
+DB::table('siswa')->insert([
+    'nis' =&gt; $request-&gt;nis,
+    'nama_lengkap' =&gt; $request-&gt;nama_lengkap,
+    'jenis_kelamin' =&gt; $request-&gt;jenis_kelamin,
+    'kelas' =&gt; $request-&gt;kelas,
+    'jurusan' =&gt; $request-&gt;jurusan,
+    'alamat' =&gt; $request-&gt;alamat
+]);</code></pre>
+          <pre><code>// mengubah data
+DB::table('siswa')
+    -&gt;where('nis', $nis)
+    -&gt;update([
+        'nama_lengkap' =&gt; $request-&gt;nama_lengkap,
+        'kelas' =&gt; $request-&gt;kelas,
+        'jurusan' =&gt; $request-&gt;jurusan
+    ]);
+
+// menghapus data
+DB::table('siswa')->where('nis', $nis)->delete();</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Controller with Facade DB/04.png" alt="Screenshot query Facade DB untuk proses CRUD">
+            <figcaption>Contoh penggunaan Facade DB untuk proses tambah, ubah, dan hapus data.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Mendaftarkan Route</h3>
+          <p>
+            Route menjadi penghubung antara alamat URL dan method di controller. Saat pengguna membuka
+            halaman tertentu, Laravel membaca route lalu menjalankan method yang sesuai.
+          </p>
+          <pre><code>use App\Http\Controllers\SiswaController;
+
+Route::get('/siswa', [SiswaController::class, 'index']);
+Route::get('/siswa/tambah', [SiswaController::class, 'create']);
+Route::post('/siswa/simpan', [SiswaController::class, 'store']);
+Route::get('/siswa/edit/{nis}', [SiswaController::class, 'edit']);
+Route::post('/siswa/update/{nis}', [SiswaController::class, 'update']);
+Route::get('/siswa/hapus/{nis}', [SiswaController::class, 'destroy']);</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Controller with Facade DB/05.png" alt="Screenshot route web Laravel">
+            <figcaption>Route menghubungkan URL dengan method pada controller.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Membuat View</h3>
+          <p>
+            View digunakan untuk menampilkan data dari controller. Pada halaman ini, data siswa
+            ditampilkan dalam tabel agar lebih mudah dibaca dan dicek.
+          </p>
+          <pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;NIS&lt;/th&gt;
+      &lt;th&gt;Nama Lengkap&lt;/th&gt;
+      &lt;th&gt;Kelas&lt;/th&gt;
+      &lt;th&gt;Jurusan&lt;/th&gt;
+      &lt;th&gt;Aksi&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    @foreach ($siswa as $item)
+    &lt;tr&gt;
+      &lt;td&gt;{{ $item-&gt;nis }}&lt;/td&gt;
+      &lt;td&gt;{{ $item-&gt;nama_lengkap }}&lt;/td&gt;
+      &lt;td&gt;{{ $item-&gt;kelas }}&lt;/td&gt;
+      &lt;td&gt;{{ $item-&gt;jurusan }}&lt;/td&gt;
+      &lt;td&gt;Edit | Hapus&lt;/td&gt;
+    &lt;/tr&gt;
+    @endforeach
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Controller with Facade DB/06.png" alt="Screenshot tampilan view data siswa">
+            <figcaption>Tampilan view yang menampilkan data siswa pada halaman browser.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card closing" data-reveal>
+          <h3>Kesimpulan</h3>
+          <p>
+            Controller dan Facade DB membantu membuat project Laravel lebih rapi. Controller mengatur
+            alur program, sedangkan Facade DB menjalankan query ke database. Dengan memahami dua
+            bagian ini, proses CRUD data siswa menjadi lebih mudah dibuat dan dijelaskan.
+          </p>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="laravel-part-2">&larr; Laravel Part 2</button>
+          <button type="button" data-go="create-data-facade-db">Create Data &rarr;</button>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="create-data-facade-db" data-page-title="Create Data with Facade DB">
+        <div class="page-kicker">Halaman 05</div>
+        <div class="page-head compact" data-reveal>
+          <div>
+            <h2>Create Data with Facade DB</h2>
+            <p>
+              Materi ini membahas implementasi create data untuk tabel <code>t_kelas</code>, mulai
+              dari membuat form input, menampilkan message feedback, validasi data, sampai old value
+              pada field pilihan.
+            </p>
+          </div>
+        </div>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Studi Kasus 1: Form Tambah Data Kelas + Message Feedback</h3>
+          <p>
+            Lakukan hal yang sama seperti slide sebelumnya untuk tabel <code>t_kelas</code>. Buat
+            tampilan form untuk menambahkan data kelas dan tampilkan pesan sukses, error, serta
+            feedback validasi.
+          </p>
+          <p>Kodingan form <code>t_kelas</code>:</p>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Tambah Kelas - SMK Negeri 4 Bandung&lt;/title&gt;
+&lt;link rel="preconnect" href="https://fonts.bunny.net"&gt;
+&lt;link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" /&gt;
+&lt;style&gt;
+body {
+font-family: 'Figtree', sans-serif;
+margin: 2rem;
+background-color: #f8fafc;
+}
+.container {
+max-width: 500px;
+margin: 0 auto;
+background: white;
+padding: 2rem;
+border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+h2 { color: #2563eb; text-align: center; margin-bottom: 2rem; }
+label { display: block; margin-top: 1rem; font-weight: 600; }
+input[type="text"] {
+width: 100%;
+padding: 0.5rem;
+border: 1px solid #d1d5db;
+border-radius: 4px;
+margin-top: 0.5rem;
+}
+button {
+margin-top: 1.5rem;
+width: 100%;
+background: #2563eb;
+color: white;
+border: none;
+padding: 0.75rem;
+border-radius: 4px;
+font-weight: 600;
+font-size: 1.1em;
+cursor: pointer;
+}
+button:hover {
+background: #1e40af;
+}
+.alert-success {
+color: #16a34a;
+background: #dcfce7;
+border: 1px solid #bbf7d0;
+padding: 0.75rem 1rem;
+border-radius: 4px;
+margin-bottom: 1rem;
+}
+.alert-error {
+color: #dc2626;
+background: #fee2e2;
+border: 1px solid #fecaca;
+padding: 0.75rem 1rem;
+border-radius: 4px;
+margin-bottom: 1rem;
+}
+.alert-validation {
+color: #b91c1c;
+background: #fee2e2;
+border: 1px solid #fecaca;
+padding: 0.75rem 1rem;
+border-radius: 4px;
+margin-bottom: 1rem;
+}
+.btn-kembali {
+display: inline-block;
+color: #2563eb;
+text-decoration: none;
+padding: 0.5rem 1rem;
+background: #dbeafe;
+border-radius: 4px;
+margin-bottom: 1rem;
+transition: background-color 0.2s;
+}
+.btn-kembali:hover {
+background: #bfdbfe;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+&lt;a href="{{ route('kelas.index') }}" class="btn-kembali"&gt;&larr; Kembali ke Data Kelas&lt;/a&gt;
+&lt;h2&gt;Tambah Kelas&lt;/h2&gt;
+
+{{-- Pesan sukses --}}
+@if (session('success'))
+&lt;div class="alert-success"&gt;{{ session('success') }}&lt;/div&gt;
+@endif
+
+{{-- Pesan error --}}
+@if (session('error'))
+&lt;div class="alert-error"&gt;{{ session('error') }}&lt;/div&gt;
+@endif
+
+{{-- Validasi error --}}
+@if ($errors-&gt;any())
+&lt;div class="alert-validation"&gt;
+&lt;ul style="margin:0; padding-left:1em;"&gt;
+@foreach ($errors-&gt;all() as $error)
+&lt;li&gt;{{ $error }}&lt;/li&gt;
+@endforeach
+&lt;/ul&gt;
+&lt;/div&gt;
+@endif
+
+&lt;form method="POST" action="{{ route('kelas.store') }}"&gt;
+@csrf
+&lt;label&gt;Nama Kelas&lt;/label&gt;
+&lt;input type="text" name="nama_kelas" value="{{ old('nama_kelas') }}" required&gt;
+
+&lt;label&gt;Jurusan&lt;/label&gt;
+&lt;input type="text" name="jurusan" value="{{ old('jurusan') }}" required&gt;
+
+&lt;label&gt;Lokasi Ruangan&lt;/label&gt;
+&lt;input type="text" name="lokasi_ruangan" value="{{ old('lokasi_ruangan') }}" required&gt;
+
+&lt;label&gt;Nama Wali Kelas&lt;/label&gt;
+&lt;input type="text" name="nama_wali_kelas" value="{{ old('nama_wali_kelas') }}" required&gt;
+
+&lt;button type="submit"&gt;Simpan&lt;/button&gt;
+&lt;/form&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Create Data/tambah kelas.png" alt="Tampilan form tambah data kelas">
+            <figcaption>Tampilan form tambah data kelas pada halaman browser.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Kodingan Message Feedback <code>t_kelas</code></h3>
+          <pre><code>{{-- Pesan sukses --}}
+@if (session('success'))
+&lt;div class="alert-success"&gt;{{ session('success') }}&lt;/div&gt;
+@endif
+
+{{-- Pesan error --}}
+@if (session('error'))
+&lt;div class="alert-error"&gt;{{ session('error') }}&lt;/div&gt;
+@endif
+
+{{-- Validasi error --}}
+@if ($errors-&gt;any())
+&lt;div class="alert-validation"&gt;
+&lt;ul style="margin:0; padding-left:1em;"&gt;
+@foreach ($errors-&gt;all() as $error)
+&lt;li&gt;{{ $error }}&lt;/li&gt;
+@endforeach
+&lt;/ul&gt;
+&lt;/div&gt;
+@endif</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Create Data/cek error masage.png" alt="Tampilan message feedback pada form kelas">
+            <figcaption>Contoh message feedback saat terjadi error atau validasi gagal.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Studi Kasus 2: Validasi Data <code>t_kelas</code></h3>
+          <p>
+            Implementasikan validasi untuk tabel <code>t_kelas</code> dengan beberapa aturan berbeda,
+            misalnya batas karakter, format regex, daftar nilai jurusan, dan pengecekan unik.
+          </p>
+          <p>Kodingan validasi <code>t_kelas</code> di Controller:</p>
+          <pre><code>// data validation
+$validated = $request-&gt;validate([
+    'nama_kelas' =&gt; [
+        'required',
+        'string',
+        'min:3',
+        'max:50',
+        'regex:/^[A-Za-z]+([- ]?[0-9A-Za-z]+)*$/',
+        'unique:t_kelas,nama_kelas'
+    ],
+
+    'jurusan' =&gt; [
+        'required',
+        'string',
+        'min:3',
+        'max:50',
+        'regex:/^[A-Za-z\\s]+$/',
+        'in:Rekayasa Perangkat Lunak,Teknik Komputer dan Jaringan,Teknik Elektronika Industri,Teknik Mesin,Teknik Otomotif,Teknik Sipil,Teknik Kimia,Multimedia,Bisnis Daring dan Pemasaran,Akuntansi'
+    ],
+
+    'lokasi_ruangan' =&gt; [
+        'required',
+        'string',
+        'min:2',
+        'max:50',
+        'regex:/^[A-Za-z0-9]+([- ]?[A-Za-z0-9]+)*$/'
+    ],
+
+    'nama_wali_kelas' =&gt; [
+        'required',
+        'string',
+        'min:5',
+        'max:100',
+        'regex:/^[A-Za-z\\s]+$/',
+        function ($attribute, $value, $fail) {
+            $words = explode(' ', trim($value));
+            if (count($words) &lt; 2) {
+                $fail('Nama wali kelas harus terdiri dari minimal 2 kata (contoh: Dr. Ahmad Hidayat).');
+            }
+        }
+    ]
+], [
+    // error messages
+    'nama_kelas.required' =&gt; 'Nama kelas wajib diisi.',
+    'nama_kelas.min' =&gt; 'Nama kelas minimal 3 karakter.',
+    'nama_kelas.max' =&gt; 'Nama kelas maksimal 50 karakter.',
+    'nama_kelas.regex' =&gt; 'Format nama kelas tidak valid. Gunakan format seperti: XI-1, XII-A, atau X-IPA-1.',
+    'nama_kelas.unique' =&gt; 'Nama kelas sudah digunakan. Silakan gunakan nama kelas yang berbeda.',
+
+    'jurusan.required' =&gt; 'Jurusan wajib diisi.',
+    'jurusan.min' =&gt; 'Jurusan minimal 3 karakter.',
+    'jurusan.max' =&gt; 'Jurusan maksimal 50 karakter.',
+    'jurusan.regex' =&gt; 'Jurusan hanya boleh mengandung huruf dan spasi.',
+    'jurusan.in' =&gt; 'Jurusan yang dipilih tidak valid. Pilih dari daftar jurusan yang tersedia.',
+
+    'lokasi_ruangan.required' =&gt; 'Lokasi ruangan wajib diisi.',
+    'lokasi_ruangan.min' =&gt; 'Lokasi ruangan minimal 2 karakter.',
+    'lokasi_ruangan.max' =&gt; 'Lokasi ruangan maksimal 50 karakter.',
+    'lokasi_ruangan.regex' =&gt; 'Format lokasi ruangan tidak valid. Gunakan format seperti: A-101, B-205, atau LAB-1.',
+
+    'nama_wali_kelas.required' =&gt; 'Nama wali kelas wajib diisi.',
+    'nama_wali_kelas.min' =&gt; 'Nama wali kelas minimal 5 karakter.',
+    'nama_wali_kelas.max' =&gt; 'Nama wali kelas maksimal 100 karakter.',
+    'nama_wali_kelas.regex' =&gt; 'Nama wali kelas hanya boleh mengandung huruf dan spasi.',
+]);</code></pre>
+          <p>Kodingan validasi <code>t_kelas</code> di Views:</p>
+          <pre><code>{{-- validation --}}
+@if(session('success'))
+&lt;div class="alert-success"&gt;{{ session('success') }}&lt;/div&gt;
+@endif
+@if(session('error'))
+&lt;div class="alert-error"&gt;{{ session('error') }}&lt;/div&gt;
+@endif
+@if(session('warning'))
+&lt;div class="alert-warning"&gt;{{ session('warning') }}&lt;/div&gt;
+@endif
+@if(session('info'))
+&lt;div class="alert-info"&gt;{{ session('info') }}&lt;/div&gt;
+@endif
+
+{{-- Validation Form --}}
+@if($errors-&gt;any())
+&lt;div class="alert-validation"&gt;
+&lt;strong&gt;Terjadi kesalahan validasi:&lt;/strong&gt;
+&lt;ul&gt;
+@foreach($errors-&gt;all() as $error)
+&lt;li&gt;{{ $error }}&lt;/li&gt;
+@endforeach
+&lt;/ul&gt;
+&lt;/div&gt;
+@endif
+
+{{-- Validation Class --}}
+@if(!isset($kelas))
+&lt;div class="alert-error"&gt;
+&lt;strong&gt;Error:&lt;/strong&gt; Data kelas tidak ditemukan. Silakan refresh halaman atau hubungi administrator.
+&lt;/div&gt;
+@elseif($kelas-&gt;count() == 0)
+&lt;div class="alert-info"&gt;
+&lt;strong&gt;Info:&lt;/strong&gt; Belum ada data kelas. Silakan tambah data kelas baru atau jalankan seeder untuk mengisi data dummy.
+&lt;/div&gt;
+@endif</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Create Data/semua kolom hrus terisi.png" alt="Tampilan validasi form kelas">
+            <figcaption>Contoh validasi ketika data form belum lengkap atau format tidak sesuai.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Studi Kasus 3: Old Value pada Field <code>jk</code> dan <code>golongan_darah</code></h3>
+          <p>
+            Implementasikan User&rsquo;s Old Value untuk input select agar pilihan sebelumnya tetap
+            tersimpan saat validasi gagal. Ini membantu pengguna agar tidak mengisi ulang dari awal.
+          </p>
+          <pre><code>&lt;label&gt;Jenis Kelamin &lt;span style="color: red;"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;select name="jk"
+class="@error('jk') error-input @enderror"
+required&gt;
+&lt;option value=""&gt;-- Pilih Jenis Kelamin --&lt;/option&gt;
+&lt;option value="L" {{ old('jk') == 'L' ? 'selected' : '' }}&gt;Laki-laki&lt;/option&gt;
+&lt;option value="P" {{ old('jk') == 'P' ? 'selected' : '' }}&gt;Perempuan&lt;/option&gt;
+&lt;option value="Laki-laki" {{ old('jk') == 'Laki-laki' ? 'selected' : '' }}&gt;Laki-laki (Lengkap)&lt;/option&gt;
+&lt;option value="Perempuan" {{ old('jk') == 'Perempuan' ? 'selected' : '' }}&gt;Perempuan (Lengkap)&lt;/option&gt;
+&lt;/select&gt;
+&lt;div class="help-text"&gt;Pilih jenis kelamin&lt;/div&gt;
+@error('jk')
+&lt;div style="color: #dc2626; font-size: 0.875rem; margin-top: 0.25rem;"&gt;{{ $message }}&lt;/div&gt;
+@enderror
+
+&lt;label&gt;Golongan Darah &lt;span style="color: red;"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;select name="golongan_darah"
+class="@error('golongan_darah') error-input @enderror"
+required&gt;
+&lt;option value=""&gt;-- Pilih Golongan Darah --&lt;/option&gt;
+&lt;option value="A" {{ old('golongan_darah') == 'A' ? 'selected' : '' }}&gt;A&lt;/option&gt;
+&lt;option value="B" {{ old('golongan_darah') == 'B' ? 'selected' : '' }}&gt;B&lt;/option&gt;
+&lt;option value="AB" {{ old('golongan_darah') == 'AB' ? 'selected' : '' }}&gt;AB&lt;/option&gt;
+&lt;option value="O" {{ old('golongan_darah') == 'O' ? 'selected' : '' }}&gt;O&lt;/option&gt;
+&lt;option value="A+" {{ old('golongan_darah') == 'A+' ? 'selected' : '' }}&gt;A+&lt;/option&gt;
+&lt;option value="B+" {{ old('golongan_darah') == 'B+' ? 'selected' : '' }}&gt;B+&lt;/option&gt;
+&lt;option value="AB+" {{ old('golongan_darah') == 'AB+' ? 'selected' : '' }}&gt;AB+&lt;/option&gt;
+&lt;option value="O+" {{ old('golongan_darah') == 'O+' ? 'selected' : '' }}&gt;O+&lt;/option&gt;
+&lt;option value="A-" {{ old('golongan_darah') == 'A-' ? 'selected' : '' }}&gt;A-&lt;/option&gt;
+&lt;option value="B-" {{ old('golongan_darah') == 'B-' ? 'selected' : '' }}&gt;B-&lt;/option&gt;
+&lt;option value="AB-" {{ old('golongan_darah') == 'AB-' ? 'selected' : '' }}&gt;AB-&lt;/option&gt;
+&lt;option value="O-" {{ old('golongan_darah') == 'O-' ? 'selected' : '' }}&gt;O-&lt;/option&gt;
+&lt;/select&gt;
+&lt;div class="help-text"&gt;Pilih golongan darah dengan atau tanpa rhesus&lt;/div&gt;
+@error('golongan_darah')
+&lt;div style="color: #dc2626; font-size: 0.875rem; margin-top: 0.25rem;"&gt;{{ $message }}&lt;/div&gt;
+@enderror</code></pre>
+        </article>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Catatan Praktik</h3>
+          <ol>
+            <li>Form tambah data harus menampilkan pesan sukses, error, dan validasi.</li>
+            <li>Validasi controller dan views perlu konsisten agar feedback mudah dipahami.</li>
+            <li>Gunakan <code>old('field')</code> untuk menjaga value lama ketika validasi gagal.</li>
+            <li>Pastikan route <code>kelas.store</code> dan method controller sudah terhubung.</li>
+          </ol>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="controller-facade-db">&larr; Controller DB</button>
+          <button type="button" data-go="edit-delete-data">Edit dan Delete &rarr;</button>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="edit-delete-data" data-page-title="Edit dan Delete Data">
+        <div class="page-kicker">Halaman 06</div>
+        <div class="page-head compact" data-reveal>
+          <div>
+            <h2>Edit dan Delete Data</h2>
+            <p>
+              Materi ini membahas implementasi edit dan delete pada tabel <code>t_kelas</code>.
+              Bagian ini melanjutkan fitur CRUD setelah data kelas berhasil ditambahkan ke database.
+            </p>
+          </div>
+        </div>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Studi Kasus 1: Memahami <code>update()</code> dan <code>destroy()</code></h3>
+          <p>
+            Pada Laravel, <code>update()</code> dan <code>destroy()</code> bukan function seperti di Unity
+            yang berjalan terus-menerus setiap frame. Kedua method ini dipanggil saat ada aksi dari user,
+            misalnya ketika tombol update atau delete ditekan pada halaman web.
+          </p>
+          <div class="file-list">
+            <span><code>update()</code> berfungsi untuk memproses perubahan data yang sudah ada di database.</span>
+            <span><code>update()</code> biasanya menerima data dari form edit, melakukan validasi, lalu menyimpan data terbaru.</span>
+            <span><code>destroy()</code> berfungsi untuk menghapus data tertentu dari database berdasarkan <code>id</code>.</span>
+            <span><code>destroy()</code> biasanya dipanggil saat user menekan tombol delete dan mengonfirmasi penghapusan data.</span>
+          </div>
+          <p>
+            Jadi, pada Laravel kesimpulannya adalah <code>update()</code> dipakai untuk memperbarui data,
+            sedangkan <code>destroy()</code> dipakai untuk menghapus data.
+          </p>
+        </article>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Studi Kasus 2: Alur Edit dan Delete pada <code>t_kelas</code></h3>
+          <p>
+            Fitur edit dipakai untuk menampilkan data lama ke dalam form, lalu menyimpan perubahan
+            setelah user menekan tombol update. Fitur delete dipakai untuk menghapus data kelas dari
+            tabel setelah user menyetujui konfirmasi penghapusan.
+          </p>
+          <ol>
+            <li>User menekan tombol <strong>Edit</strong> pada salah satu data kelas.</li>
+            <li>Sistem membuka halaman form edit dan mengisi field dengan data lama.</li>
+            <li>User mengubah data lalu menekan tombol <strong>Update</strong>.</li>
+            <li>Controller menjalankan validasi, lalu menyimpan perubahan ke tabel <code>t_kelas</code>.</li>
+            <li>User menekan tombol <strong>Delete</strong> jika ingin menghapus data.</li>
+            <li>Muncul kotak konfirmasi agar data tidak terhapus secara tidak sengaja.</li>
+            <li>Jika user memilih <strong>OK</strong>, method <code>destroy()</code> akan menghapus data berdasarkan <code>id</code>.</li>
+          </ol>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Kodingan <code>Edit()</code> dan <code>Update()</code> pada Controller</h3>
+          <p>
+            Method <code>edit()</code> bertugas mengambil data kelas berdasarkan <code>id</code> lalu
+            menampilkannya ke halaman edit. Method <code>update()</code> bertugas memvalidasi data baru
+            dan memperbarui isi tabel <code>t_kelas</code>.
+          </p>
+          <pre><code>public function edit($id)
+{
+    $kelas = DB::table('t_kelas')->where('id', $id)->first();
+    return view('kelas.edit', compact('kelas'));
+}
+
+public function update(Request $request, $id)
+{
+    $validated = $request-&gt;validate([
+        'nama_kelas' =&gt; [
+            'required',
+            'string',
+            'min:3',
+            'max:50',
+            'regex:/^[A-Za-z]+([- ]?[0-9A-Za-z]+)*$/',
+            'unique:t_kelas,nama_kelas,' . $id
+        ],
+        'jurusan' =&gt; [
+            'required',
+            'string',
+            'min:3',
+            'max:50',
+            'regex:/^[A-Za-z\\s]+$/',
+            'in:Rekayasa Perangkat Lunak,Teknik Komputer dan Jaringan,Teknik Elektronika Industri,Teknik Mesin,Teknik Otomotif,Teknik Sipil,Teknik Kimia,Multimedia,Bisnis Daring dan Pemasaran,Akuntansi'
+        ],
+        'lokasi_ruangan' =&gt; [
+            'required',
+            'string',
+            'min:2',
+            'max:50',
+            'regex:/^[A-Za-z0-9]+([- ]?[A-Za-z0-9]+)*$/'
+        ],
+        'nama_wali_kelas' =&gt; [
+            'required',
+            'string',
+            'min:5',
+            'max:100',
+            'regex:/^[A-Za-z\\s]+$/',
+            function ($attribute, $value, $fail) {
+                $words = explode(' ', trim($value));
+                if (count($words) &lt; 2) {
+                    $fail('Nama wali kelas harus terdiri dari minimal 2 kata.');
+                }
+            }
+        ]
+    ]);
+
+    try {
+        DB::table('t_kelas')
+            -&gt;where('id', $id)
+            -&gt;update([
+                'nama_kelas' =&gt; $request-&gt;nama_kelas,
+                'jurusan' =&gt; $request-&gt;jurusan,
+                'lokasi_ruangan' =&gt; $request-&gt;lokasi_ruangan,
+                'nama_wali_kelas' =&gt; $request-&gt;nama_wali_kelas,
+            ]);
+
+        return redirect()-&gt;route('kelas.index')
+            -&gt;with('success', 'Data kelas berhasil diupdate!');
+    } catch (\Exception $e) {
+        return redirect()-&gt;back()
+            -&gt;withInput()
+            -&gt;with('error', 'Data gagal diupdate: ' . $e-&gt;getMessage());
+    }
+}</code></pre>
+          <p>
+            Pada validasi <code>nama_kelas</code>, aturan <code>unique:t_kelas,nama_kelas, $id</code>
+            dipakai agar nama kelas lama milik data yang sedang diedit tidak dianggap duplikat.
+          </p>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Kodingan View Form Edit <code>t_kelas</code></h3>
+          <p>
+            Halaman edit dipakai untuk menampilkan data lama ke dalam form. Fungsi
+            <code>old('field', $kelas-&gt;field)</code> membuat input tetap terisi, baik dengan data lama
+            dari database maupun data terakhir yang diinput user saat validasi gagal.
+          </p>
+          <pre><code>&lt;form method="POST" action="{{ route('kelas.update', $kelas-&gt;id) }}"&gt;
+    @csrf
+    @method('PUT')
+
+    &lt;label&gt;Nama Kelas&lt;/label&gt;
+    &lt;input type="text"
+        name="nama_kelas"
+        value="{{ old('nama_kelas', $kelas-&gt;nama_kelas) }}"
+        required&gt;
+
+    &lt;label&gt;Jurusan&lt;/label&gt;
+    &lt;select name="jurusan" required&gt;
+        &lt;option value=""&gt;-- Pilih Jurusan --&lt;/option&gt;
+        &lt;option value="Rekayasa Perangkat Lunak" {{ old('jurusan', $kelas-&gt;jurusan) == 'Rekayasa Perangkat Lunak' ? 'selected' : '' }}&gt;Rekayasa Perangkat Lunak&lt;/option&gt;
+        &lt;option value="Teknik Komputer dan Jaringan" {{ old('jurusan', $kelas-&gt;jurusan) == 'Teknik Komputer dan Jaringan' ? 'selected' : '' }}&gt;Teknik Komputer dan Jaringan&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;label&gt;Lokasi Ruangan&lt;/label&gt;
+    &lt;input type="text"
+        name="lokasi_ruangan"
+        value="{{ old('lokasi_ruangan', $kelas-&gt;lokasi_ruangan) }}"
+        required&gt;
+
+    &lt;label&gt;Nama Wali Kelas&lt;/label&gt;
+    &lt;input type="text"
+        name="nama_wali_kelas"
+        value="{{ old('nama_wali_kelas', $kelas-&gt;nama_wali_kelas) }}"
+        required&gt;
+
+    &lt;button type="submit"&gt;Update&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Edit &amp; Delete/form edit data.png" alt="Tampilan form edit data kelas">
+            <figcaption>Tampilan halaman edit data kelas yang berisi data lama sebelum diperbarui.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Kodingan <code>destroy()</code> pada Controller</h3>
+          <p>
+            Method <code>destroy()</code> dipakai untuk menghapus data kelas berdasarkan <code>id</code>.
+            Jika proses berhasil, sistem mengarahkan kembali ke halaman daftar kelas dengan pesan sukses.
+          </p>
+          <pre><code>public function destroy($id)
+{
+    try {
+        DB::table('t_kelas')-&gt;where('id', $id)-&gt;delete();
+        return redirect()-&gt;route('kelas.index')
+            -&gt;with('success', 'Data kelas berhasil dihapus!');
+    } catch (\Exception $e) {
+        return redirect()-&gt;route('kelas.index')
+            -&gt;with('error', 'Data gagal dihapus: ' . $e-&gt;getMessage());
+    }
+}</code></pre>
+          <div class="file-list">
+            <span>Parameter <code>$id</code> menunjukkan data kelas mana yang akan dihapus.</span>
+            <span>Query <code>where('id', $id)-&gt;delete()</code> menghapus data yang sesuai dari tabel <code>t_kelas</code>.</span>
+            <span>Blok <code>try...catch</code> membantu menampilkan pesan sukses atau error setelah proses hapus.</span>
+          </div>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Button Delete pada View</h3>
+          <p>
+            Tombol delete diletakkan di tabel data kelas. Form ini memakai method
+            <code>POST</code> dengan spoofing <code>DELETE</code>, lalu menjalankan konfirmasi
+            JavaScript sebelum data benar-benar dihapus.
+          </p>
+          <pre><code>&lt;td&gt;
+    &lt;div style="display: flex; gap: 0.5rem;"&gt;
+        &lt;a href="{{ route('kelas.edit', $k-&gt;id) }}"
+            style="padding: 0.35rem 0.75rem; background:#10b981; color:white; border-radius:4px; text-decoration:none; font-size:0.875rem;"&gt;
+            Edit
+        &lt;/a&gt;
+
+        &lt;form action="{{ route('kelas.destroy', $k-&gt;id) }}" method="POST"
+            onsubmit="return confirm('Yakin ingin menghapus data kelas ini?');"&gt;
+            @csrf
+            @method('DELETE')
+            &lt;button type="submit"
+                style="padding:0.35rem 0.75rem; background:#ef4444; color:white; border:none; border-radius:4px; font-size:0.875rem; cursor:pointer;"&gt;
+                Delete
+            &lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/td&gt;</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Edit &amp; Delete/menghapus data.png" alt="Kotak konfirmasi hapus data kelas">
+            <figcaption>Konfirmasi hapus data membantu mencegah data terhapus secara tidak sengaja.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Hasil Tampilan Setelah Update dan Delete</h3>
+          <p>
+            Setelah update berhasil, halaman index akan menampilkan data terbaru beserta pesan sukses.
+            Setelah delete berhasil, data akan hilang dari tabel dan user tetap diarahkan kembali ke
+            halaman daftar kelas.
+          </p>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Edit &amp; Delete/tampilan tabel kelas.png" alt="Tampilan tabel data kelas setelah proses edit">
+            <figcaption>Tampilan tabel <code>t_kelas</code> setelah proses edit atau delete berhasil dilakukan.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card closing" data-reveal>
+          <h3>Kesimpulan</h3>
+          <p>
+            Fitur edit dan delete pada Laravel melengkapi proses CRUD agar data bisa dikelola dengan
+            lebih fleksibel. Method <code>edit()</code> dan <code>update()</code> dipakai untuk
+            menampilkan lalu menyimpan perubahan data, sedangkan <code>destroy()</code> dipakai untuk
+            menghapus data dari database dengan aman melalui konfirmasi user.
+          </p>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="create-data-facade-db">&larr; Create Data</button>
+          <button type="button" data-go="eloquent-orm">Eloquent ORM &rarr;</button>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="eloquent-orm" data-page-title="Eloquent dan ORM">
+        <div class="page-kicker">Halaman 07</div>
+        <div class="page-head compact" data-reveal>
+          <div>
+            <h2>Eloquent dan ORM</h2>
+            <p>
+              Materi ini membahas penggunaan Eloquent ORM pada Laravel, mulai dari CRUD data siswa,
+              pembuatan tabel guru, sampai perbedaan penggunaan DB Facade dan Eloquent.
+            </p>
+          </div>
+        </div>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Studi Kasus 1: CRUD Siswa dengan Eloquent</h3>
+          <p>
+            Pada studi kasus ini, kita melakukan hal yang sama seperti slide sebelumnya untuk tabel
+            <code>t_siswa</code>, yaitu create, edit, dan delete. Bedanya, data siswa diakses melalui
+            model <code>Siswa</code> sehingga controller lebih rapi dan mudah dipahami.
+          </p>
+          <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Siswa;
+use Illuminate\Support\Facades\DB;
+
+class SiswaController extends Controller
+{
+    public function index()
+    {
+        return view('belajar');
+    }
+
+    public function siswa()
+    {
+        $siswa = Siswa::all();
+        return view('siswa', compact('siswa'));
+    }
+
+    public function tambah()
+    {
+        return view('siswa.tambah');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'nama' =&gt; [
+                'required',
+                'string',
+                'min:3',
+                'max:100',
+                'regex:/^[A-Za-z\\s.]+$/'
+            ],
+            'jk' =&gt; [
+                'required',
+                'string',
+                'in:L,P,Laki-laki,Perempuan'
+            ],
+            'golongan_darah' =&gt; [
+                'required',
+                'string',
+                'in:A,B,AB,O,A+,B+,AB+,O+,A-,B-,AB-,O-'
+            ],
+            'email' =&gt; [
+                'required',
+                'email',
+                'max:100',
+                'unique:t_siswa,email'
+            ],
+            'password' =&gt; [
+                'required',
+                'string',
+                'min:6',
+                'max:10'
+            ],
+            'no_hp' =&gt; [
+                'required',
+                'string',
+                'max:15',
+                'regex:/^[0-9+\\-() ]+$/'
+            ],
+            'alamat' =&gt; [
+                'required',
+                'string',
+                'min:5',
+                'max:100'
+            ],
+            'kelas' =&gt; [
+                'required',
+                'string',
+                'max:10'
+            ],
+            'jurusan' =&gt; [
+                'required',
+                'string',
+                'max:100'
+            ]
+        ]);
+
+        try {
+            DB::table('t_siswa')-&gt;insert([
+                'nama' =&gt; $validated['nama'],
+                'jk' =&gt; $validated['jk'],
+                'golongan_darah' =&gt; $validated['golongan_darah'],
+                'email' =&gt; $validated['email'],
+                'password' =&gt; $validated['password'],
+                'no_hp' =&gt; $validated['no_hp'],
+                'alamat' =&gt; $validated['alamat'],
+                'kelas' =&gt; $validated['kelas'],
+                'jurusan' =&gt; $validated['jurusan']
+            ]);
+
+            return redirect()-&gt;route('siswa.index')
+                -&gt;with('success', 'Data siswa berhasil ditambahkan!');
+        } catch (\Exception $e) {
+            return redirect()-&gt;route('siswa.index')
+                -&gt;with('error', 'Data gagal ditambahkan: ' . $e-&gt;getMessage());
+        }
+    }
+
+    public function edit($id)
+    {
+        $siswa = Siswa::findOrFail($id);
+        return view('siswa.edit', compact('siswa'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $siswa = Siswa::findOrFail($id);
+        $siswa-&gt;update($request-&gt;all());
+        return redirect()-&gt;route('siswa.index')
+            -&gt;with('success', 'Data siswa berhasil diupdate!');
+    }
+
+    public function destroy($id)
+    {
+        $siswa = Siswa::findOrFail($id);
+        $siswa-&gt;delete();
+        return redirect()-&gt;route('siswa.index')
+            -&gt;with('success', 'Data siswa berhasil dihapus!');
+    }
+
+    public function kelas()
+    {
+        return view('kelas');
+    }
+
+    public function nilai()
+    {
+        return view('nilai');
+    }
+}</code></pre>
+          <div class="file-list">
+            <span><code>Siswa::all()</code> dipakai untuk mengambil seluruh data siswa dari tabel.</span>
+            <span><code>Siswa::findOrFail($id)</code> dipakai untuk mencari data berdasarkan <code>id</code>.</span>
+            <span><code>$siswa-&gt;update(...)</code> dipakai untuk memperbarui data melalui model.</span>
+            <span><code>$siswa-&gt;delete()</code> dipakai untuk menghapus data melalui model.</span>
+          </div>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Eloquent &amp; ORM/tampilan tabel siswa.png" alt="Tampilan tabel data siswa">
+            <figcaption>Tampilan data siswa yang sudah mendukung proses tambah, edit, dan delete.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Catatan Penting pada Studi Kasus 1</h3>
+          <p>
+            Pada contoh di atas, proses <code>store()</code> masih memakai <code>DB::table()</code>,
+            sedangkan <code>edit()</code>, <code>update()</code>, dan <code>destroy()</code> sudah
+            memakai model <code>Siswa</code>. Ini menunjukkan bahwa dalam satu controller Laravel kita
+            bisa menggabungkan DB Facade dan Eloquent sesuai kebutuhan.
+          </p>
+          <p>
+            Agar method <code>update()</code> aman dipakai, model <code>Siswa</code> biasanya perlu
+            memiliki properti <code>fillable</code> agar field yang boleh di-update tetap terkontrol.
+          </p>
+          <pre><code>protected $table = 't_siswa';
+
+protected $fillable = [
+    'nama',
+    'jk',
+    'golongan_darah',
+    'email',
+    'password',
+    'no_hp',
+    'alamat',
+    'kelas',
+    'jurusan'
+];</code></pre>
+        </article>
+
+        <article class="content-card accent-green" data-reveal>
+          <h3>Studi Kasus 2: Membuat Tabel Guru dan CRUD dengan ORM</h3>
+          <p>
+            Selanjutnya dibuat tabel baru bernama <code>t_guru</code> dengan field
+            <code>nip</code>, <code>nama_guru</code>, <code>jenis_kelamin</code>, dan
+            <code>alamat</code>. Pada studi kasus ini, metode ORM digunakan untuk insert dan update
+            data guru agar penulisan kode lebih ringkas.
+          </p>
+          <p>Kodingan migration tabel <code>t_guru</code>:</p>
+          <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('t_guru', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('nip', 30)-&gt;unique();
+            $table-&gt;string('nama_guru', 100);
+            $table-&gt;enum('jenis_kelamin', ['L', 'P']);
+            $table-&gt;string('alamat', 255);
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('t_guru');
+    }
+};</code></pre>
+          <p>Contoh model <code>Guru</code>:</p>
+          <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Guru extends Model
+{
+    protected $table = 't_guru';
+
+    protected $fillable = [
+        'nip',
+        'nama_guru',
+        'jenis_kelamin',
+        'alamat'
+    ];
+}</code></pre>
+          <p>Contoh controller untuk insert dan update data guru dengan ORM:</p>
+          <pre><code>public function store(Request $request)
+{
+    $validated = $request-&gt;validate([
+        'nip' =&gt; 'required|string|max:30|unique:t_guru,nip',
+        'nama_guru' =&gt; 'required|string|max:100',
+        'jenis_kelamin' =&gt; 'required|in:L,P',
+        'alamat' =&gt; 'required|string|max:255',
+    ]);
+
+    Guru::create($validated);
+
+    return redirect()-&gt;route('guru.index')
+        -&gt;with('success', 'Data guru berhasil ditambahkan!');
+}
+
+public function update(Request $request, $id)
+{
+    $guru = Guru::findOrFail($id);
+
+    $validated = $request-&gt;validate([
+        'nip' =&gt; 'required|string|max:30|unique:t_guru,nip,' . $id,
+        'nama_guru' =&gt; 'required|string|max:100',
+        'jenis_kelamin' =&gt; 'required|in:L,P',
+        'alamat' =&gt; 'required|string|max:255',
+    ]);
+
+    $guru-&gt;update($validated);
+
+    return redirect()-&gt;route('guru.index')
+        -&gt;with('success', 'Data guru berhasil diupdate!');
+}</code></pre>
+          <figure class="screenshot-slot">
+            <img src="assets/img/Eloquent &amp; ORM/tampilan tabel guru.png" alt="Tampilan tabel data guru">
+            <figcaption>Tampilan data guru yang dibuat menggunakan migration baru dan dikelola dengan ORM.</figcaption>
+          </figure>
+        </article>
+
+        <article class="content-card" data-reveal>
+          <h3>Contoh View CRUD Sederhana untuk Data Guru</h3>
+          <p>
+            View CRUD data guru dapat dibuat seperti tabel data sebelumnya, hanya field-nya disesuaikan
+            dengan struktur tabel <code>t_guru</code>.
+          </p>
+          <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;No&lt;/th&gt;
+            &lt;th&gt;NIP&lt;/th&gt;
+            &lt;th&gt;Nama Guru&lt;/th&gt;
+            &lt;th&gt;JK&lt;/th&gt;
+            &lt;th&gt;Alamat&lt;/th&gt;
+            &lt;th&gt;Aksi&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        @foreach ($guru as $g)
+        &lt;tr&gt;
+            &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+            &lt;td&gt;{{ $g-&gt;nip }}&lt;/td&gt;
+            &lt;td&gt;{{ $g-&gt;nama_guru }}&lt;/td&gt;
+            &lt;td&gt;{{ $g-&gt;jenis_kelamin }}&lt;/td&gt;
+            &lt;td&gt;{{ $g-&gt;alamat }}&lt;/td&gt;
+            &lt;td&gt;Edit | Delete&lt;/td&gt;
+        &lt;/tr&gt;
+        @endforeach
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        </article>
+
+        <article class="content-card accent-yellow" data-reveal>
+          <h3>Studi Kasus 3: Perbedaan DB Facade dan Eloquent</h3>
+          <p>
+            DB Facade digunakan untuk menulis query database secara langsung, sedangkan Eloquent
+            menggunakan model sehingga sintaks terasa lebih object oriented. Keduanya sama-sama bisa
+            dipakai di Laravel, tetapi pengalaman menulis kodenya cukup berbeda.
+          </p>
+          <div class="file-list">
+            <span><strong>DB Facade</strong> lebih ringan dan cocok saat ingin menulis query secara langsung.</span>
+            <span><strong>DB Facade</strong> biasanya terasa lebih cepat untuk query sederhana atau query yang sangat spesifik.</span>
+            <span><strong>Eloquent</strong> lebih rapi karena memakai model dan method bawaan Laravel.</span>
+            <span><strong>Eloquent</strong> mendukung relasi antar tabel sehingga lebih mudah dikelola pada project besar.</span>
+            <span><strong>DB Facade</strong> fokus pada query, sedangkan <strong>Eloquent</strong> fokus pada representasi data sebagai object.</span>
+          </div>
+          <pre><code>// DB Facade
+DB::table('t_guru')-&gt;where('id', $id)-&gt;update([
+    'nama_guru' =&gt; 'Ahmad Febrians'
+]);
+
+// Eloquent
+$guru = Guru::findOrFail($id);
+$guru-&gt;update([
+    'nama_guru' =&gt; 'Ahmad Febrians'
+]);</code></pre>
+        </article>
+
+        <article class="content-card closing" data-reveal>
+          <h3>Kesimpulan</h3>
+          <p>
+            Eloquent ORM mempermudah pengelolaan data karena Laravel menyediakan model sebagai
+            perantara antara program dan database. Pada materi ini, tabel <code>t_siswa</code> dan
+            <code>t_guru</code> menunjukkan bahwa CRUD bisa dibuat dengan gaya yang lebih rapi,
+            terutama saat proses update dan delete dilakukan melalui model.
+          </p>
+        </article>
+
+        <div class="pager">
+          <button type="button" data-go="edit-delete-data">&larr; Edit dan Delete</button>
+          <button type="button" data-go="identitas">Kembali ke Identitas &rarr;</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">&uarr;</button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
